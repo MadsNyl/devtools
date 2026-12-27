@@ -6,9 +6,10 @@ import { cn } from "#lib/cn"
 import { Icon, type IconName, Logo } from "./icons.ts"
 import { tokenize, type TokenKind } from "./lua.ts"
 import { INSTALL, libs, modules, REPO, type Script } from "./scripts.ts"
+import { groups, toolCount, type Tool } from "./tools.ts"
 // The same icons the Mac shows.
-import awakeIcon from "../../assets/awake.png"
-import sleepyIcon from "../../assets/sleepy.png"
+import awakeIcon from "../../hammerspoon/assets/awake.png"
+import sleepyIcon from "../../hammerspoon/assets/sleepy.png"
 
 export const Message = UiSchema.TaggedEnum({
   PressedToggle: {},
@@ -57,13 +58,14 @@ export const App = Html.component({
       { key: "W", message: Message.PressedToggle() }
     ])
   ],
-  head: () => [Head.title("Hammerspoon scripts · Mads Nylund"), HtmlHead.lang("en")],
+  head: () => [Head.title("Devtools · Mads Nylund"), HtmlHead.lang("en")],
   view: (h, model) =>
     h.div.class("relative min-h-screen overflow-x-clip").children(
       Backdrop(h),
       h.main.class("relative").children(
         Hero(h, model),
-        ScriptsSection(h),
+        StackSection(h),
+        ScriptsSection(h, model),
         BlocksSection(h),
         InstallSection(h, model.copied)
       ),
@@ -119,23 +121,52 @@ const Backdrop = (h: H) =>
 
 const Hero = (h: H, model: Model) =>
   h.section.attr("id", "top").class(`${container} relative flex flex-col items-center pt-24 pb-32 text-center md:pt-36 md:pb-44`).children(
-    h.a.attr("href", "#top").class("animate-rise mb-14 flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-foreground no-underline").children(Logo(h), "hammerspoon"),
+    h.a.attr("href", "#top").class("animate-rise mb-14 flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-foreground no-underline").children(Logo(h), "devtools"),
     h.h1.class("animate-rise m-0 max-w-4xl text-[46px] leading-[1.04] font-semibold tracking-[-0.045em] text-balance [animation-delay:60ms] md:text-[80px]").children(
-      "Make macOS do ",
-      h.span.class("bg-gradient-to-br from-[#3b82f6] to-[#1e3a8a] bg-clip-text text-transparent").children("exactly"),
-      " what you mean."
+      "The tools I ",
+      h.span.class("bg-gradient-to-br from-[#3b82f6] to-[#1e3a8a] bg-clip-text text-transparent").children("build"),
+      " with."
     ),
     h.p.class("animate-rise mt-8 mb-0 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty [animation-delay:120ms]").children(
-      "A small, open collection of Hammerspoon Lua scripts. Caps Lock becomes a hyper key, and one command sets up any Mac."
+      `The ${toolCount} tools on my Mac for writing, running and shipping code, the Hammerspoon scripts I wrote for it, and one command that sets up the rest.`
     ),
     h.div.class("animate-rise mt-12 flex w-full max-w-xl flex-col items-center gap-5 [animation-delay:180ms]").children(
       InstallCommand(h, model.copied),
       h.div.class("flex items-center gap-6 text-[14px]").children(
-        h.a.attr("href", "#scripts").class("flex items-center gap-1.5 font-medium text-brand no-underline hover:underline").children("See the scripts", Icon(h, "arrowRight", "size-4")),
+        h.a.attr("href", "#stack").class("flex items-center gap-1.5 font-medium text-brand no-underline hover:underline").children("See the stack", Icon(h, "arrowRight", "size-4")),
         h.a.attrs({ href: REPO, ...external }).class("flex items-center gap-1.5 text-muted-foreground no-underline hover:text-foreground").children(Icon(h, "github", "size-4"), "GitHub")
       )
-    ),
-    h.div.class("animate-rise mt-24 w-full max-w-4xl [animation-delay:260ms] md:mt-32").children(Demo(h, model))
+    )
+  )
+
+// ---------- stack ----------
+
+const StackSection = (h: H) =>
+  h.section.attr("id", "stack").class(section).children(
+    SectionHeader(h, "Stack", "Everything I reach for, in one place.", "Agents, terminals, runtimes and the cloud. Most of it is installed and configured by nix-darwin, so a new Mac looks like the old one."),
+    h.div.class("mt-20 flex flex-col gap-24").children(
+      groups.map((g) =>
+        h.div.key(g.title).class("grid gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12").children(
+          h.div.class("flex items-center gap-3 self-start md:sticky md:top-12 md:pt-4").children(
+            Icon(h, g.icon, "size-5 text-brand"),
+            h.h3.class("m-0 text-[17px] font-semibold tracking-tight").children(g.title)
+          ),
+          h.ul.class("m-0 grid list-none gap-x-10 gap-y-2 p-0 sm:grid-cols-2").children(g.tools.map((t) => ToolRow(h, t)))
+        ))
+    )
+  )
+
+const ToolRow = (h: H, t: Tool) =>
+  h.li.key(t.name).children(
+    h.a.attrs({ href: t.url, ...external })
+      .class("group -mx-4 flex flex-col gap-1 rounded-xl px-4 py-4 no-underline transition-colors hover:bg-[#f3f7ff]")
+      .children(
+        h.span.class("flex items-center gap-2 text-[16px] font-semibold tracking-tight text-foreground").children(
+          t.name,
+          Icon(h, "external", "size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100")
+        ),
+        h.span.class("text-[15px] leading-relaxed text-muted-foreground").children(t.note)
+      )
   )
 
 const InstallCommand = (h: H, copied: boolean | null) =>
@@ -208,13 +239,14 @@ const Demo = (h: H, model: Model) =>
 
 // ---------- scripts ----------
 
-const ScriptsSection = (h: H) =>
+const ScriptsSection = (h: H, model: Model) =>
   h.section.attr("id", "scripts").class(section).children(
-    SectionHeader(h, "Scripts", "One hotkey per job.", "Every script hangs off Caps Lock. Each card is read straight from the Lua file in the repo, so this list is always current."),
-    h.div.class("mt-20 flex flex-col gap-8").children(modules.map((s) => ScriptCard(h, s))),
+    SectionHeader(h, "Hammerspoon", "My own macOS scripts, one hotkey per job.", "Caps Lock becomes a hyper key and every script hangs off it. The cards are read straight from the Lua files in the repo, so this list is always current."),
+    h.div.class("mt-20 w-full").children(Demo(h, model)),
+    h.div.class("mt-24 flex flex-col gap-8").children(modules.map((s) => ScriptCard(h, s))),
     h.p.class("mt-12 mb-0 text-center text-[15px] text-muted-foreground").children(
       "More on the way. Every new script is a file in ",
-      h.code.class("font-mono text-[14px] text-foreground").children("modules/"),
+      h.code.class("font-mono text-[14px] text-foreground").children("hammerspoon/modules/"),
       " and one line in ",
       h.code.class("font-mono text-[14px] text-foreground").children("init.lua"),
       "."
@@ -269,11 +301,11 @@ const Source = (h: H, s: Script, height: string) =>
 
 // ---------- building blocks ----------
 
-const blockIcon: Record<string, IconName> = { "lib/hyper.lua": "keyboard", "lib/toast.lua": "toast" }
+const blockIcon: Record<string, IconName> = { "hammerspoon/lib/hyper.lua": "keyboard", "hammerspoon/lib/toast.lua": "toast" }
 
 const BlocksSection = (h: H) =>
   h.section.attr("id", "blocks").class(section).children(
-    SectionHeader(h, "Under the hood", "Small building blocks, shared by every script.", "Plain Lua, no Spoons, no dependencies. Read it in a minute, fork it in two."),
+    SectionHeader(h, "Under the hood", "Small building blocks, shared by every Hammerspoon script.", "Plain Lua, no Spoons, no dependencies. Read it in a minute, fork it in two."),
     h.div.class("mt-20 grid gap-8 md:grid-cols-2").children(
       libs.map((s) =>
         Card(h).key(s.path).class("flex flex-col").children(
@@ -313,7 +345,7 @@ const InstallSection = (h: H, copied: boolean | null) =>
         h.div.class("w-full max-w-xl").children(InstallCommand(h, copied)),
         h.ol.class("m-0 mt-4 grid w-full max-w-4xl list-none gap-12 p-0 text-left md:grid-cols-3 md:gap-10").children(
           [
-            ["Run the command", "Installs Hammerspoon with Homebrew, clones the repo and adds the pmset rule."],
+            ["Run the command", "Clones the repo to ~/.devtools, links the Hammerspoon config and adds the pmset rule."],
             ["Allow Accessibility", "macOS asks once. Hammerspoon needs it to see your hotkeys."],
             ["Press Caps Lock + W", "The toast slides out. Close the lid; the Mac keeps going."]
           ].map(([title, body], i) =>
@@ -331,7 +363,7 @@ const InstallSection = (h: H, copied: boolean | null) =>
 
 const Footer = (h: H) =>
   h.footer.class(`${container} flex flex-col gap-4 pt-8 pb-16 text-[14px] text-muted-foreground md:flex-row md:items-center`).children(
-    h.div.class("flex items-center gap-2.5").children(Logo(h), h.span.children("hammerspoon by ", h.a.attr("href", "https://madsnylund.no").class("text-foreground no-underline hover:underline").children("Mads Nylund"))),
+    h.div.class("flex items-center gap-2.5").children(Logo(h), h.span.children("devtools by ", h.a.attr("href", "https://madsnylund.no").class("text-foreground no-underline hover:underline").children("Mads Nylund"))),
     h.div.class("flex items-center gap-6 md:ml-auto").children(
       h.span.children("Built with Effect UI"),
       h.a.attrs({ href: "https://www.hammerspoon.org", ...external }).class("text-muted-foreground no-underline hover:text-foreground").children("Hammerspoon"),

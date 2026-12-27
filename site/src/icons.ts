@@ -1,7 +1,10 @@
 // Icons from Hugeicons' free set (https://hugeicons.com, MIT). Each icon is plain
 // `[tag, attrs]` data with React-style attribute names; `Icon` draws it as SVG.
 import {
+  AiBrain01Icon,
+  AppleIcon,
   ArrowRight01Icon,
+  CloudIcon,
   ArrowUpRight01Icon,
   CodeIcon,
   Coffee02Icon,
@@ -12,6 +15,7 @@ import {
   Notification01Icon,
   PuzzleIcon,
   Shield01Icon,
+  SquareLock02Icon,
   TerminalIcon,
   Tick02Icon
 } from "@hugeicons/core-free-icons"
@@ -32,7 +36,11 @@ export const icons = {
   code: CodeIcon,
   toast: Notification01Icon,
   shield: Shield01Icon,
-  module: PuzzleIcon
+  module: PuzzleIcon,
+  agent: AiBrain01Icon,
+  cloud: CloudIcon,
+  mac: AppleIcon,
+  lock: SquareLock02Icon
 } satisfies Record<string, IconData>
 
 export type IconName = keyof typeof icons

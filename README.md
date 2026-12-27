@@ -1,22 +1,24 @@
-# hammerspoon
+# devtools
 
-My [Hammerspoon](https://www.hammerspoon.org) scripts. Showcase: https://hammerspoon.madsnylund.no
+The dev tools I use, my [Hammerspoon](https://www.hammerspoon.org) scripts, and a
+one-command Mac setup. See it all at https://devtools.madsnylund.no
 
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/MadsNyl/hammerspoon/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/MadsNyl/devtools/main/install.sh | bash
 ```
 
-Installs Hammerspoon (Homebrew) if needed, clones this repo to `~/.hammerspoon`,
-adds the sudoers rule `awake` needs, and starts Hammerspoon. Re-run it to update.
+Clones this repo to `~/.devtools`, installs Hammerspoon (Homebrew) if needed, links
+`~/.hammerspoon` to `~/.devtools/hammerspoon`, adds the sudoers rule `awake` needs, and
+starts Hammerspoon. Re-run it to update.
 
-## Scripts
+## Hammerspoon scripts
 
-| Hotkey         | Script              | What it does                                              |
-| -------------- | ------------------- | --------------------------------------------------------- |
-| Caps Lock + W  | `modules/awake.lua` | Toggles staying awake with the lid closed (`pmset disablesleep`). |
+| Hotkey         | Script                          | What it does                                              |
+| -------------- | ------------------------------- | --------------------------------------------------------- |
+| Caps Lock + W  | `hammerspoon/modules/awake.lua` | Toggles staying awake with the lid closed (`pmset disablesleep`). |
 
-Caps Lock is a hyper key (`lib/hyper.lua`); tapping it alone still toggles Caps Lock.
+Caps Lock is a hyper key (`hammerspoon/lib/hyper.lua`); tapping it alone still toggles Caps Lock.
 
 Awake mode survives reboots, so turn it off before the Mac goes in a bag.

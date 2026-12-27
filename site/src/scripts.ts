@@ -9,8 +9,8 @@ export interface Script {
   readonly source: string
 }
 
-export const REPO = "https://github.com/MadsNyl/hammerspoon"
-export const INSTALL = `curl -fsSL https://raw.githubusercontent.com/MadsNyl/hammerspoon/main/install.sh | bash`
+export const REPO = "https://github.com/MadsNyl/devtools"
+export const INSTALL = `curl -fsSL https://raw.githubusercontent.com/MadsNyl/devtools/main/install.sh | bash`
 
 const parse = (path: string, source: string): Script => {
   const tags: Record<string, Array<string>> = {}
@@ -33,5 +33,5 @@ const load = (files: Record<string, string>) =>
     .map(([file, source]) => parse(file.replace(/^(\.\.\/)+/, ""), source))
     .sort((a, b) => a.name.localeCompare(b.name))
 
-export const modules = load(import.meta.glob<string>("../../modules/*.lua", { query: "?raw", import: "default", eager: true }))
-export const libs = load(import.meta.glob<string>("../../lib/*.lua", { query: "?raw", import: "default", eager: true }))
+export const modules = load(import.meta.glob<string>("../../hammerspoon/modules/*.lua", { query: "?raw", import: "default", eager: true }))
+export const libs = load(import.meta.glob<string>("../../hammerspoon/lib/*.lua", { query: "?raw", import: "default", eager: true }))

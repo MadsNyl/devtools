@@ -4,7 +4,7 @@
 -- @summary carry on in your bag. Press again to let it sleep.
 --
 -- Caps Lock + W toggles "awake" mode: the Mac stays awake even with the lid closed.
--- pmset needs root; install.sh adds a NOPASSWD sudoers rule for exactly these two
+-- pmset needs root; install.sh (repo root) adds a NOPASSWD sudoers rule for exactly these two
 -- commands (on a nix-darwin Mac it lives in configuration.nix instead).
 
 local toast = require("lib.toast")
