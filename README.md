@@ -1,6 +1,6 @@
 # hammerspoon
 
-My [Hammerspoon](https://www.hammerspoon.org) scripts.
+My [Hammerspoon](https://www.hammerspoon.org) scripts. Showcase: https://hammerspoon.madsnylund.no
 
 ## Install
 

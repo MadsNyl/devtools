@@ -1,3 +1,6 @@
+-- @name Toast
+-- @summary A pill HUD that slides out from under the notch, like the native Focus and Night Shift toasts.
+--
 -- Pill-shaped HUD mimicking the native macOS Focus / Night Shift toast.
 local hud
 local hudTimer

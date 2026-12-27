@@ -1,3 +1,6 @@
+-- @name Hyper key
+-- @summary Caps Lock becomes a modifier for every hotkey here. A plain tap still toggles Caps Lock.
+--
 -- Caps Lock becomes a "hyper" key: remap it to F18 (resets on reboot, so redo it
 -- on every load) and treat F18 as a modifier held down for bound hotkeys.
 -- A plain tap with no hyper hotkey still toggles Caps Lock as usual.

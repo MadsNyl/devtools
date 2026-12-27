@@ -1,3 +1,8 @@
+-- @name Stay Awake
+-- @hotkey Caps Lock + W
+-- @summary Keep the Mac running with the lid closed: downloads, builds and SSH sessions
+-- @summary carry on in your bag. Press again to let it sleep.
+--
 -- Caps Lock + W toggles "awake" mode: the Mac stays awake even with the lid closed.
 -- pmset needs root; install.sh adds a NOPASSWD sudoers rule for exactly these two
 -- commands (on a nix-darwin Mac it lives in configuration.nix instead).
