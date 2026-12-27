@@ -2,28 +2,28 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* One dark theme. `--brand` is the amber of the Stay Awake cup. */
+/* One light theme: white with blue. */
 :root {
-  color-scheme: dark;
-  --background: #09090b;
-  --foreground: #ededef;
-  --card: #111113;
-  --muted: #18181b;
-  --muted-foreground: #8b8b94;
-  --accent: #1f1f23;
-  --accent-foreground: #ededef;
-  --border: #232327;
-  --input: #2c2c31;
-  --ring: #f5a524;
-  --primary: #ededef;
-  --primary-foreground: #09090b;
-  --secondary: #1a1a1d;
-  --secondary-foreground: #ededef;
-  --brand: #f5a524;
-  --brand-foreground: #0a0a0a;
-  --brand-soft: #3a2a10;
-  --brand-soft-foreground: #f5c46a;
-  --destructive: #e5484d;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b1b3a;
+  --card: #ffffff;
+  --muted: #f3f7fd;
+  --muted-foreground: #5b6b86;
+  --accent: #eef4ff;
+  --accent-foreground: #0b1b3a;
+  --border: #e3eaf5;
+  --input: #d5deec;
+  --ring: #2563eb;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #eef4ff;
+  --secondary-foreground: #1e3a8a;
+  --brand: #2563eb;
+  --brand-foreground: #ffffff;
+  --brand-soft: #dbe8ff;
+  --brand-soft-foreground: #1e3a8a;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --radius: 10px;
 }
@@ -76,7 +76,7 @@
   html { font-family: var(--font-sans); scroll-behavior: smooth; scrollbar-width: thin; }
   body { font-size: 15px; line-height: 1.6; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-  ::selection { background: color-mix(in oklab, var(--brand) 35%, transparent); }
+  ::selection { background: color-mix(in oklab, var(--brand) 22%, transparent); }
   button:not(:disabled) { cursor: pointer; }
 
   @media (prefers-reduced-motion: reduce) {

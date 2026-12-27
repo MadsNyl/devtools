@@ -52,9 +52,9 @@ export const Icon = <Msg>(h: Html.H<Msg>, name: IconName, className = "size-4") 
     .attrs({ viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", class: `shrink-0 ${className}` })
     .children((icons[name] as IconData).map(([tag, attrs]) => h.el(tag).attrs(toAttrs(attrs))))
 
-/** The mark, as in public/favicon.svg: the hammer on an amber rounded square. */
+/** The mark, as in public/favicon.svg: the hammer on a blue rounded square. */
 export const Logo = <Msg>(h: Html.H<Msg>) =>
   h.span
     .attr("aria-hidden", "true")
-    .class("grid size-7 shrink-0 place-items-center rounded-[8px] bg-brand text-brand-foreground")
+    .class("grid size-7 shrink-0 place-items-center rounded-[8px] bg-brand text-brand-foreground shadow-[0_4px_12px_-4px_rgba(37,99,235,0.6)]")
     .children(Icon(h, "logo", "size-[18px]"))

@@ -12,7 +12,7 @@ https://hammerspoon.madsnylund.no, deployed by `../infra` (`src/projects/hammers
 - `modules/` — one script per feature, each `return function(hyper) … end`.
 - `assets/` — images (the toast icons; the site imports them too).
 - `site/` — landing page: Vite + `effect/ui` (Effect 4.2, same setup as `../vault`), Tailwind 4,
-  Hugeicons, Geist. One dark theme, all in `site/src/App.ts`. Script cards come from the Lua
+  Hugeicons, Geist. One light theme (white + blue, no top bar), all in `site/src/App.ts`. Script cards come from the Lua
   files at build time (`site/src/scripts.ts` globs `modules/` and `lib/`), so it never
   needs a manual update for a new script. The hero demo plays the real toast; W toggles it.
 
